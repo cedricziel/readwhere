@@ -65,7 +65,7 @@ jobs:
         run: flutter build apk --release
 
       - name: Upload APK to Release
-        uses: softprops/action-gh-release@v2
+        uses: softprops/action-gh-release@v3
         with:
           tag_name: ${{ needs.release-please.outputs.tag_name }}
           files: build/app/outputs/flutter-apk/app-release.apk
@@ -101,7 +101,7 @@ jobs:
           tar -czvf ../../../../../readwhere-linux-x64.tar.gz .
 
       - name: Upload Linux build to Release
-        uses: softprops/action-gh-release@v2
+        uses: softprops/action-gh-release@v3
         with:
           tag_name: ${{ needs.release-please.outputs.tag_name }}
           files: readwhere-linux-x64.tar.gz
@@ -131,7 +131,7 @@ jobs:
           Compress-Archive -Path build\windows\x64\runner\Release\* -DestinationPath readwhere-windows-x64.zip
 
       - name: Upload Windows build to Release
-        uses: softprops/action-gh-release@v2
+        uses: softprops/action-gh-release@v3
         with:
           tag_name: ${{ needs.release-please.outputs.tag_name }}
           files: readwhere-windows-x64.zip
@@ -203,7 +203,7 @@ jobs:
           hdiutil create -volname "ReadWhere" -srcfolder dmg_contents -ov -format UDZO readwhere-macos.dmg
 
       - name: Upload macOS build to Release
-        uses: softprops/action-gh-release@v2
+        uses: softprops/action-gh-release@v3
         with:
           tag_name: ${{ needs.release-please.outputs.tag_name }}
           files: readwhere-macos.dmg
